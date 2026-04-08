@@ -1,0 +1,347 @@
+// Variables
+$color-primary: #2563eb;
+$color-primary-dark: #1d4ed8;
+$color-text: #1f2937;
+$color-text-light: #6b7280;
+$color-bg: #f9fafb;
+$color-white: #ffffff;
+$color-border: #e5e7eb;
+$radius: 8px;
+$shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
+$shadow-md: 0 4px 6px rgba(0, 0, 0, 0.1);
+$max-width: 1100px;
+
+// Reset
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  color: $color-text;
+  background: $color-bg;
+  line-height: 1.6;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+a {
+  color: $color-primary;
+  text-decoration: none;
+  &:hover { text-decoration: underline; }
+}
+
+img { max-width: 100%; height: auto; }
+
+// Layout
+.container {
+  max-width: $max-width;
+  margin: 0 auto;
+  padding: 0 1rem;
+}
+
+.header {
+  background: $color-white;
+  border-bottom: 1px solid $color-border;
+  padding: 1rem 0;
+
+  .container {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+
+  &__logo {
+    font-size: 1.5rem;
+    font-weight: 700;
+    color: $color-primary;
+    &:hover { text-decoration: none; }
+  }
+
+  &__nav a {
+    color: $color-text;
+    margin-left: 1.5rem;
+    &:hover { color: $color-primary; }
+  }
+}
+
+.main {
+  flex: 1;
+  padding: 2rem 0;
+}
+
+.footer {
+  background: $color-white;
+  border-top: 1px solid $color-border;
+  padding: 1.5rem 0;
+  text-align: center;
+  color: $color-text-light;
+  font-size: 0.875rem;
+}
+
+// Page
+.page-title {
+  font-size: 1.75rem;
+  margin-bottom: 0.5rem;
+}
+
+.page-desc {
+  color: $color-text-light;
+  margin-bottom: 1.5rem;
+}
+
+// Buttons
+.btn {
+  display: inline-block;
+  padding: 0.5rem 1rem;
+  border-radius: $radius;
+  font-size: 0.875rem;
+  font-weight: 500;
+  cursor: pointer;
+  transition: all 0.2s;
+  border: none;
+  text-decoration: none;
+
+  &--outline {
+    border: 1px solid $color-primary;
+    color: $color-primary;
+    background: transparent;
+    &:hover {
+      background: $color-primary;
+      color: $color-white;
+      text-decoration: none;
+    }
+  }
+
+  &--small {
+    padding: 0.35rem 0.75rem;
+    font-size: 0.8rem;
+    background: $color-white;
+    border: 1px solid $color-border;
+    color: $color-text;
+    &:hover {
+      border-color: $color-primary;
+      color: $color-primary;
+      text-decoration: none;
+    }
+  }
+
+  &--active {
+    background: $color-primary;
+    color: $color-white;
+    border-color: $color-primary;
+    &:hover { text-decoration: none; }
+  }
+}
+
+// Category section (home)
+.category-section {
+  margin-bottom: 2.5rem;
+
+  &__header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 0.5rem;
+  }
+
+  &__title {
+    font-size: 1.35rem;
+  }
+
+  &__desc {
+    color: $color-text-light;
+    margin-bottom: 1rem;
+    font-size: 0.95rem;
+  }
+}
+
+// Posts grid
+.posts-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+  gap: 1.5rem;
+  margin-top: 1rem;
+}
+
+// Post card
+.post-card {
+  background: $color-white;
+  border-radius: $radius;
+  box-shadow: $shadow;
+  overflow: hidden;
+  transition: box-shadow 0.2s;
+
+  &:hover { box-shadow: $shadow-md; }
+
+  &__image {
+    width: 100%;
+    height: 180px;
+    object-fit: cover;
+  }
+
+  &__body { padding: 1rem; }
+
+  &__title {
+    font-size: 1.05rem;
+    margin-bottom: 0.5rem;
+    a {
+      color: $color-text;
+      &:hover { color: $color-primary; text-decoration: none; }
+    }
+  }
+
+  &__desc {
+    font-size: 0.875rem;
+    color: $color-text-light;
+    margin-bottom: 0.75rem;
+    display: -webkit-box;
+    -webkit-line-clamp: 2;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+  }
+
+  &__meta {
+    font-size: 0.8rem;
+    color: $color-text-light;
+    display: flex;
+    justify-content: space-between;
+  }
+}
+
+// Sort bar
+.sort-bar {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  margin: 1rem 0;
+  font-size: 0.9rem;
+  color: $color-text-light;
+}
+
+// Pagination
+.pagination {
+  display: flex;
+  justify-content: center;
+  gap: 0.35rem;
+  margin-top: 2rem;
+
+  &__link {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 2.25rem;
+    height: 2.25rem;
+    padding: 0 0.5rem;
+    border: 1px solid $color-border;
+    border-radius: $radius;
+    font-size: 0.875rem;
+    color: $color-text;
+    background: $color-white;
+    &:hover {
+      border-color: $color-primary;
+      color: $color-primary;
+      text-decoration: none;
+    }
+
+    &--active {
+      background: $color-primary;
+      color: $color-white;
+      border-color: $color-primary;
+    }
+  }
+}
+
+// Single post
+.post {
+  max-width: 800px;
+  margin: 0 auto;
+
+  &__image {
+    width: 100%;
+    max-height: 400px;
+    object-fit: cover;
+    border-radius: $radius;
+    margin-bottom: 1.5rem;
+  }
+
+  &__title {
+    font-size: 2rem;
+    margin-bottom: 0.75rem;
+  }
+
+  &__meta {
+    display: flex;
+    gap: 1rem;
+    color: $color-text-light;
+    font-size: 0.875rem;
+    margin-bottom: 1rem;
+    flex-wrap: wrap;
+    align-items: center;
+  }
+
+  &__desc {
+    font-size: 1.1rem;
+    color: $color-text-light;
+    margin-bottom: 1.5rem;
+    font-style: italic;
+  }
+
+  &__body {
+    font-size: 1rem;
+    line-height: 1.8;
+
+    p { margin-bottom: 1rem; }
+    code {
+      background: #f3f4f6;
+      padding: 0.15rem 0.4rem;
+      border-radius: 4px;
+      font-size: 0.9em;
+    }
+  }
+}
+
+// Tag
+.tag {
+  display: inline-block;
+  background: #eef2ff;
+  color: $color-primary;
+  padding: 0.2rem 0.6rem;
+  border-radius: 4px;
+  font-size: 0.8rem;
+  &:hover { text-decoration: none; background: #dbeafe; }
+}
+
+// Related
+.related {
+  margin-top: 3rem;
+  padding-top: 2rem;
+  border-top: 1px solid $color-border;
+
+  &__title {
+    font-size: 1.35rem;
+    margin-bottom: 0.5rem;
+  }
+}
+
+// Responsive
+@media (max-width: 640px) {
+  .posts-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .post__title {
+    font-size: 1.5rem;
+  }
+
+  .category-section__header {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 0.5rem;
+  }
+}
